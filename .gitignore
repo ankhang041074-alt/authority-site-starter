@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# Next.js
+.next/
+out/
+
+# Local env & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Generated artifacts
+distribution-packs/
+.gsc-index-ledger.json
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

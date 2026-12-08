@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F7F6F2"/>
+  <rect x="44" y="44" width="1112" height="542" fill="none" stroke="#14171A" stroke-width="2"/>
+  <rect x="96" y="106" width="110" height="8" rx="4" fill="#0F6E56"/>
+  <text x="96" y="162" font-family="Georgia, serif" font-size="24" letter-spacing="4" fill="#0F6E56">INDEPENDENT SPECIFICATION &amp; UNIT-COST DESK</text>
+  <text x="96" y="274" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#14171A">Authority Desk</text>
+  <text x="96" y="346" font-family="Georgia, serif" font-size="34" font-style="italic" fill="#374151">Products stripped of hype, ranked by verified spec &amp; cost.</text>
+  <line x1="96" y1="428" x2="1104" y2="428" stroke="#D1D5DB" stroke-width="2"/>
+  <text x="96" y="486" font-family="monospace" font-size="22" fill="#4B5563">6-TIER EDITORIAL ENGINE · WEIGHTED SCORECARDS · GEO/AEO READY</text>
+</svg>

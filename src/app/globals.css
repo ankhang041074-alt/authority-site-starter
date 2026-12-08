@@ -1,0 +1,1394 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   PRODUCTION V2 US EDITORIAL DESIGN SYSTEM
+   (Editorial Authority Design System — White-Label Starter)
+   - Neutral Alabaster (#F7F6F2), Studio White (#FFFFFF) & Editorial Ink (#14171A)
+   - Calm Editorial Ink Charcoal (#14171A) Merchant Attribution Buttons
+   - Lab Verification Emerald (#0F6E56) reserved for audit scores, rubrics & strengths
+   - Self-hosted Newsreader (Editorial Serif) + Plus Jakarta Sans + Inter + JetBrains Mono
+   ========================================================================== */
+:root {
+  --bg-canvas: #F7F6F2;
+  --bg-surface: #FFFFFF;
+  --bg-dark: #14171A;
+  --bg-dark-input: #1E2328;
+  --color-ink: #14171A;
+  --color-hero-sub: #373D44;
+  --color-muted: #525860;
+  --color-amber: #0F6E56;
+  --color-eyebrow: #334155;
+  --color-eyebrow-on-dark: #93C5FD;
+  --color-on-dark-muted: #CBD5E1;
+  --color-cta: #14171A;
+  --color-cta-hover: #2A3037;
+  --color-border: rgba(20, 23, 26, 0.12);
+  --color-pro: #0F6E56;
+  --color-con: #B93829;
+  --shadow-card: 0 1px 2px rgba(20, 23, 26, 0.04);
+
+  --font-heading: var(--font-newsreader), 'Newsreader', Georgia, serif;
+  --font-subhead: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: rgba(15, 110, 86, 0.18);
+  color: var(--color-ink);
+}
+
+/* Global Anchor Scroll Offset (>= 88px on Desktop so Sticky Top Bar never clips headings) */
+section[id],
+article[id],
+aside[id],
+div[id],
+h2[id],
+h3[id],
+.product-review-card {
+  scroll-margin-top: 88px;
+}
+
+#short-version-heading,
+#quick-verdict {
+  scroll-margin-top: 112px;
+}
+
+/* Prevent CSS Grid min-content track blowout & long email/code overflow on 320px viewports */
+.grid > * {
+  min-width: 0;
+}
+
+a[href^="mailto:"],
+code {
+  overflow-wrap: anywhere;
+}
+
+/* Concentric Editorial Layout Frames */
+.frame-outer {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.frame-mid {
+  width: 100%;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.frame-reading {
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (max-width: 640px) {
+  .frame-outer,
+  .frame-mid,
+  .frame-reading {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Typography Hierarchy — True Newsreader Editorial Serif across Headings & Story Titles */
+.font-heading,
+h1.font-heading,
+h2.font-heading,
+h3.font-heading,
+a.font-heading,
+span.font-heading,
+strong.font-heading,
+p.font-heading {
+  font-family: var(--font-heading);
+}
+
+h1.font-heading {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+h2.font-heading {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.16;
+}
+
+h3.font-heading {
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified Wordmark across Masthead, CRO Top Bar, Mobile Drawer & Footer */
+.brand-wordmark {
+  font-family: var(--font-heading) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.15 !important;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-eyebrow);
+  font-variant-numeric: tabular-nums;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.dark-band-surface .eyebrow {
+  color: var(--color-eyebrow-on-dark);
+}
+
+.sapo-deck {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 20.5px;
+  line-height: 1.44;
+  color: var(--color-hero-sub);
+}
+
+.rich-text {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.68;
+  letter-spacing: -0.006em;
+  color: var(--color-ink);
+}
+
+@media (max-width: 767px) {
+  .rich-text {
+    font-size: 16.5px;
+    line-height: 1.64;
+  }
+}
+
+.rich-text p + p {
+  margin-top: 1.35em;
+}
+
+/* Clean US-Editorial Lead Paragraph (Zero floated ::first-letter word-splitting or PC line-3 float hole) */
+.drop-cap {
+  font-size: 18px;
+  line-height: 1.68;
+  letter-spacing: -0.008em;
+  color: var(--color-ink);
+}
+
+@media (max-width: 767px) {
+  .drop-cap {
+    font-size: 17px;
+    line-height: 1.64;
+  }
+}
+
+/* ==========================================================================
+   US-EDITORIAL MICRO-INTERACTIONS (ZERO OPACITY:0, ZERO CLS, ZERO LCP DELAY)
+   - SSR text remains 100% visible at frame 0 for Googlebot WRS & instant LCP
+   - Native ink-skipping underline draw (`text-decoration-skip-ink: auto`),
+     GPU `scaleX` header hairline sweep, calm specimen hover zoom & reduced-motion safety
+   ========================================================================== */
+@keyframes editorial-rule-draw {
+  from {
+    text-decoration-color: rgba(15, 110, 86, 0);
+  }
+  to {
+    text-decoration-color: rgba(15, 110, 86, 0.72);
+  }
+}
+
+@keyframes editorial-hairline-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-headline-accent {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: auto;
+  text-decoration-color: rgba(15, 110, 86, 0.72);
+  animation: editorial-rule-draw 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.article-header-copy h1.font-heading {
+  text-wrap: pretty;
+}
+
+.article-header-shell .credentialed-byline,
+.editorial-section-bottom-rule {
+  position: relative;
+}
+
+.article-header-shell .credentialed-byline::before,
+.editorial-section-bottom-rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 110, 86, 0.65) 0%,
+    rgba(20, 23, 26, 0.18) 55%,
+    rgba(20, 23, 26, 0) 100%
+  );
+  transform-origin: left center;
+  animation: editorial-hairline-sweep 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.article-header-shell .credentialed-byline::before {
+  top: -1px;
+}
+
+.editorial-section-bottom-rule::after {
+  bottom: -1px;
+}
+
+.home-hero-card a h2.font-heading,
+.home-desk-card a h3.font-heading,
+.home-grid-card a h3.font-heading,
+.archive-editorial-card a h2.font-heading,
+.topic-guide-card a h3.font-heading,
+.keep-reading-card a h3.font-heading,
+.cluster-nav-card h3.font-heading,
+a.short-version-pick-title,
+.editorial-story-link h3.font-heading,
+details.editorial-faq > summary h3.font-heading {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.25px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: auto;
+  transition:
+    color 180ms ease,
+    text-decoration-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-hero-card a:hover h2.font-heading,
+.home-desk-card a:hover h3.font-heading,
+.home-grid-card a:hover h3.font-heading,
+.archive-editorial-card a:hover h2.font-heading,
+.topic-guide-card a:hover h3.font-heading,
+.keep-reading-card a:hover h3.font-heading,
+.cluster-nav-card:hover h3.font-heading,
+a.short-version-pick-title:hover,
+.editorial-story-link:hover h3.font-heading,
+details.editorial-faq > summary:hover h3.font-heading {
+  color: var(--color-amber);
+  text-decoration-color: currentColor;
+}
+
+.home-hero-card .editorial-artwork-frame img,
+.home-hero-card .editorial-artwork-frame svg,
+.home-desk-card .editorial-artwork-frame img,
+.home-desk-card .editorial-artwork-frame svg,
+.home-grid-card .editorial-artwork-frame img,
+.home-grid-card .editorial-artwork-frame svg,
+.archive-editorial-card .editorial-artwork-frame img,
+.archive-editorial-card .editorial-artwork-frame svg,
+.topic-guide-card .editorial-artwork-frame img,
+.topic-guide-card .editorial-artwork-frame svg,
+.keep-reading-card .editorial-artwork-frame img,
+.keep-reading-card .editorial-artwork-frame svg {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-hero-card a:hover .editorial-artwork-frame img,
+.home-hero-card a:hover .editorial-artwork-frame svg,
+.home-desk-card a:hover .editorial-artwork-frame img,
+.home-desk-card a:hover .editorial-artwork-frame svg,
+.home-grid-card a:hover .editorial-artwork-frame img,
+.home-grid-card a:hover .editorial-artwork-frame svg,
+.archive-editorial-card a:hover .editorial-artwork-frame img,
+.archive-editorial-card a:hover .editorial-artwork-frame svg,
+.topic-guide-card a:hover .editorial-artwork-frame img,
+.topic-guide-card a:hover .editorial-artwork-frame svg,
+.keep-reading-card a:hover .editorial-artwork-frame img,
+.keep-reading-card a:hover .editorial-artwork-frame svg {
+  transform: scale(1.022);
+}
+
+.pillar-arrow {
+  display: inline-block;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease;
+}
+
+.btn-editorial-primary:active,
+.btn-editorial-secondary:active,
+.btn-editorial-amber:active,
+.btn-table-buy:active {
+  transform: translateY(0.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 4 Pillars Architectural Subgrid & Calm Alabaster Editorial Hover (Zero SaaS Blue Flash) */
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-surface);
+  color: var(--color-ink);
+  transition: background-color 160ms ease;
+}
+
+.pillar-card:hover {
+  background-color: #EFECE4;
+}
+
+.pillar-card:hover .pillar-arrow {
+  color: var(--color-amber);
+  transform: translateX(2px);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pillars-grid-box {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto auto 1fr auto;
+  }
+
+  .pillar-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pillars-grid-box {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .pillar-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+}
+
+/* Unified 6px Editorial Cards & Clean Hairlines */
+.editorial-card,
+.product-review-card,
+.short-version-box,
+.compare-verdict-strip,
+.study-finding-card,
+.editorial-table-section,
+.editorial-table-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+}
+
+.product-review-card,
+.keep-reading-card,
+.archive-editorial-card,
+.topic-guide-card {
+  overflow: hidden;
+}
+
+.editorial-table-wrap,
+.editorial-table-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.editorial-dark-card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+}
+
+.editorial-subbox,
+.editorial-artwork-frame {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.keep-reading-card .editorial-artwork-frame,
+.archive-editorial-card .editorial-artwork-frame,
+.topic-guide-card .editorial-artwork-frame,
+.home-grid-card .editorial-artwork-frame,
+.home-hero-card .editorial-artwork-frame,
+.home-desk-card .editorial-artwork-frame {
+  border-top-width: 0;
+  border-left-width: 0;
+  border-right-width: 0;
+  border-radius: 0;
+}
+
+.editorial-specimen-tag {
+  border-color: var(--color-border);
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.product-card-media .editorial-specimen-tag,
+.compare-contender-media .editorial-specimen-tag,
+.short-version-pick-media .editorial-specimen-tag {
+  display: none;
+}
+
+.search-modal-panel {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.24);
+}
+
+.editorial-input {
+  border-color: rgba(20, 23, 26, 0.2);
+  border-radius: 4px;
+  background-color: #FFFFFF;
+}
+
+.coupon-badge {
+  border: 1px dashed rgba(20, 23, 26, 0.28);
+  border-radius: 4px;
+}
+
+.editorial-callout {
+  border-top: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-amber);
+  border-radius: 4px;
+}
+
+.editorial-section-rule {
+  border-top-width: 1px;
+  border-color: var(--color-border);
+}
+
+.editorial-section-bottom-rule {
+  border-bottom-width: 1px;
+  border-color: var(--color-border);
+}
+
+.pillar-divider {
+  border-color: var(--color-border);
+}
+
+.archive-filter-tab {
+  border-radius: 4px;
+}
+
+.archive-filter-tab-active {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #FFFFFF;
+}
+
+.product-card-ribbon,
+.compare-matrix-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.editorial-thead-row {
+  border-bottom: 1px solid rgba(20, 23, 26, 0.18);
+}
+
+.editorial-sticky-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.editorial-sticky-table thead th {
+  border-bottom: 1px solid rgba(20, 23, 26, 0.18);
+}
+
+.editorial-sticky-table tbody tr + tr td {
+  border-top: 1px solid var(--color-border);
+}
+
+.compare-glance-divider,
+.compare-matrix-divider {
+  border-color: var(--color-border);
+  border-top-width: 1px;
+}
+
+@media (min-width: 768px) {
+  .compare-glance-divider {
+    border-top-width: 0;
+    border-left-width: 1px;
+  }
+}
+
+.share-article-bar {
+  border-color: var(--color-border);
+}
+
+.newsletter-band {
+  border-top: 1px solid var(--color-border);
+}
+
+header[data-nav-mode="magazine-masthead"] {
+  border-bottom-color: var(--color-border);
+}
+
+.product-rank-badge,
+.product-score-pill,
+.ritual-time-badge,
+.author-avatar-chip,
+.search-kbd,
+.search-esc-btn {
+  border-radius: 3px;
+}
+
+.author-avatar-chip {
+  border-color: var(--color-border);
+}
+
+.ritual-timeline-dot {
+  border-radius: 9999px;
+}
+
+.ritual-timeline-rail {
+  border-left-width: 1px;
+  border-color: rgba(20, 23, 26, 0.22);
+}
+
+.ritual-timeline-dot {
+  left: -30.5px;
+  border-color: var(--color-ink);
+}
+
+.jump-pill,
+.share-pill,
+.cro-topbar-cta,
+.masthead-cta,
+.masthead-icon-btn,
+.drawer-desk-pill,
+.search-trigger-btn,
+.newsletter-input,
+.newsletter-confirmed {
+  border-radius: 4px;
+}
+
+/* Hide desktop keyboard hints on touch/coarse-pointer devices */
+@media (hover: none), (pointer: coarse) {
+  .search-kbd,
+  .search-esc-label {
+    display: none !important;
+  }
+}
+
+/* Calm US Editorial Merchant Attribution Buttons (Wirecutter / Strategist Style) */
+.btn-editorial-primary,
+.btn-editorial-secondary,
+.btn-editorial-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 4px;
+  font-family: var(--font-subhead);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  padding: 9.5px 16px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-editorial-primary,
+.btn-editorial-amber,
+.btn-buy-cta {
+  background-color: var(--color-cta);
+  border: 1px solid var(--color-cta);
+  color: #FFFFFF;
+}
+
+.btn-editorial-primary:hover,
+.btn-editorial-amber:hover,
+.btn-buy-cta:hover {
+  background-color: var(--color-cta-hover);
+  border-color: var(--color-cta-hover);
+  color: #FFFFFF;
+}
+
+.btn-editorial-secondary {
+  background-color: #FFFFFF;
+  color: var(--color-ink);
+  border: 1px solid rgba(20, 23, 26, 0.24);
+}
+
+.btn-editorial-secondary:hover {
+  background-color: var(--bg-canvas);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+/* High-contrast inversion when a primary CTA sits on a dark #14171A band */
+.dark-band-surface .btn-editorial-amber,
+.dark-band-surface .btn-buy-cta {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--color-ink);
+}
+
+.dark-band-surface .btn-editorial-amber:hover,
+.dark-band-surface .btn-buy-cta:hover {
+  background-color: var(--bg-canvas);
+  border-color: var(--bg-canvas);
+  color: var(--color-ink);
+}
+
+.btn-table-buy {
+  border-radius: 4px;
+  border: 1px solid rgba(20, 23, 26, 0.24);
+  background-color: #FFFFFF;
+  color: var(--color-ink);
+  font-family: var(--font-subhead);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  padding: 5px 10px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-table-buy:hover {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #FFFFFF;
+}
+
+/* Native <details> FAQ Accordion */
+details.editorial-faq > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.editorial-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.editorial-faq[open] .faq-plus {
+  display: none;
+}
+
+details.editorial-faq:not([open]) .faq-minus {
+  display: none;
+}
+
+/* Article Shell & Flow */
+.article-shell {
+  width: 100%;
+}
+
+.article-toc-rail {
+  display: none;
+}
+
+.mobile-jump-bar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.article-flow {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Uniform Aspect Ratios — Locked 4:3 Studio Specimen Frame (Zero Letterbox Seams) */
+.hero-artwork-aspect {
+  aspect-ratio: 3 / 2;
+}
+
+.product-artwork-aspect,
+.compare-artwork-aspect,
+.keep-reading-artwork-aspect,
+.archive-artwork-aspect,
+.topic-artwork-aspect,
+.home-hero-cover-aspect,
+.home-grid-artwork-aspect {
+  aspect-ratio: 4 / 3;
+}
+
+/* Visual "Our Top Picks" Showcase:
+   - Mobile (<768px): Top-aligned 2-row grid — Row 1 pairs uniform 4:3 studio plate + copy;
+     Row 2 spans full width (1 / -1) with unit metric & 100% uniform full-width CTA button
+   - Desktop (>=768px): CSS Subgrid 3-row lock across columns (plates, copy, hairlines & CTAs flush) */
+@media (max-width: 767px) {
+  .short-version-pick-row {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 12px;
+    align-items: start;
+  }
+
+  .short-version-pick-footer {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 359px) {
+  .short-version-pick-row {
+    grid-template-columns: 78px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  .short-version-picks {
+    grid-auto-rows: auto;
+  }
+
+  .short-version-pick-row {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+/* Single-Axis US Magazine Product Review Module */
+.product-card-title {
+  font-size: 24px;
+  line-height: 1.18;
+}
+
+.product-card-subtitle {
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+@media (max-width: 639px) {
+  .product-card-title {
+    font-size: 22px;
+  }
+
+  .product-card-media {
+    width: 100%;
+    margin-top: 14px;
+    margin-bottom: 4px;
+  }
+}
+
+/* Sticky First Column on Mobile (<768px) Comparison, Evidence & Leaderboard Tables:
+   Responsive width caps ensure (wrapper.clientWidth - stickyColWidth) >= widest CTA/spec cell
+   even at 320px & 375px, preventing left-edge CTA occlusion at maximum horizontal scroll */
+@media (max-width: 767px) {
+  .sticky-col-head,
+  .sticky-col-cell {
+    position: sticky;
+    left: 0;
+    z-index: 10;
+    box-shadow: 3px 0 6px -2px rgba(20, 23, 26, 0.09);
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .sticky-col-head,
+  .sticky-col-cell {
+    width: 158px;
+    min-width: 150px !important;
+    max-width: 165px;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 479px) {
+  .sticky-col-head,
+  .sticky-col-cell {
+    width: 130px;
+    min-width: 126px !important;
+    max-width: 134px;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 359px) {
+  .sticky-col-head,
+  .sticky-col-cell {
+    width: 108px;
+    min-width: 104px !important;
+    max-width: 112px;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-size: 11.5px;
+    overflow-wrap: break-word;
+  }
+
+  .sticky-col-head {
+    font-size: 9.5px;
+  }
+
+  .btn-table-buy {
+    font-size: 10.5px;
+    padding: 5px 7px;
+  }
+}
+
+@media (min-width: 640px) {
+  .product-card-top-grid {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    row-gap: 14px;
+    align-items: start;
+  }
+
+  .product-card-media {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 100%;
+    margin: 0;
+  }
+
+  .product-card-identity {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .product-early-buy-strip {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
+/* Horizontal Subgrid Row Alignment on /compare/[slug] At-a-Glance (>= 768px) */
+@media (min-width: 768px) {
+  .compare-glance-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+
+  .compare-glance-col {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
+
+/* Mobile & Tablet Jump Bar (<1024px) */
+.mobile-jump-fade-left {
+  background-image: linear-gradient(
+    to right,
+    #FFFFFF 24%,
+    rgba(255, 255, 255, 0.9) 58%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.mobile-jump-fade-right {
+  background-image: linear-gradient(
+    to left,
+    #FFFFFF 24%,
+    rgba(255, 255, 255, 0.9) 58%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+@media (max-width: 1023px) {
+  .mobile-jump-bar {
+    display: block;
+  }
+
+  section[id],
+  article[id],
+  aside[id],
+  div[id],
+  h2[id],
+  h3[id],
+  .product-review-card {
+    scroll-margin-top: 112px;
+  }
+
+  #short-version-heading,
+  #quick-verdict {
+    scroll-margin-top: 126px;
+  }
+}
+
+/* Mobile Article Header & Above-the-Fold Polish (<768px)
+   - H1 strictly >= 28px (clamp(28px, 7.2vw, 44px)) so H1 > H2 at every viewport
+   - ZERO -webkit-line-clamp ellipsis truncation on .sapo-deck or .short-version-pick-summary */
+@media (max-width: 767px) {
+  .guide-header-shell,
+  .review-header-shell,
+  .compare-header-shell,
+  .blog-header-shell {
+    padding-top: 12px;
+  }
+
+  .article-header-shell h1.font-heading {
+    font-size: clamp(28px, 7.2vw, 44px);
+    line-height: 1.09;
+  }
+
+  .article-header-shell .sapo-deck {
+    margin-top: 8px;
+    font-size: 15.5px;
+    line-height: 1.42;
+  }
+
+  .article-header-shell .credentialed-byline {
+    margin-top: 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+/* Unified Single-Axis Desktop Containers (>= 1024px) — Zero Stair-Stepping */
+@media (min-width: 1024px) {
+  .article-shell {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .guide-article-page .keep-reading-container {
+    max-width: 1120px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .article-toc-rail {
+    display: block;
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 94px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .article-main-col .frame-reading,
+  .article-main-col .frame-mid {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .review-header-shell,
+  .review-reading-shell,
+  .review-article-page .keep-reading-container,
+  .compare-header-shell,
+  .compare-reading-shell,
+  .compare-article-page .keep-reading-container {
+    max-width: 880px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .blog-header-shell,
+  .blog-hero-figure,
+  .blog-reading-shell {
+    max-width: 740px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .blog-article-page .keep-reading-container {
+    max-width: 980px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* Compact Sticky TOC density on short laptop screens (1280x680) */
+@media (min-width: 1024px) and (max-height: 780px) {
+  .article-toc-rail > * + * {
+    margin-top: 8px;
+  }
+
+  .article-toc-rail nav,
+  .article-toc-rail .sticky-winner-box {
+    padding: 10px 12px;
+  }
+
+  .article-toc-rail nav .eyebrow {
+    margin-bottom: 6px;
+  }
+
+  .article-toc-rail nav > ul > li + li {
+    margin-top: 3px;
+  }
+
+  .article-toc-rail .toc-nav-link {
+    padding-top: 1px;
+    padding-bottom: 1px;
+    font-size: 12px;
+  }
+
+  .article-toc-rail nav ul ul a {
+    padding-top: 1px;
+    padding-bottom: 1px;
+    font-size: 10px;
+  }
+
+  .article-toc-rail .sticky-winner-box p {
+    margin-top: 3px;
+  }
+
+  .article-toc-rail .sticky-winner-box .btn-buy-cta {
+    margin-top: 8px;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+}
+
+/* ==========================================================================
+   MULTI-ARCHETYPE CATEGORY SKIN ENGINE
+   - wellness (default): Warm Alabaster #F7F6F2 + Newsreader Serif + Emerald #0F6E56
+   - hobby-tech: Cool Hangar Slate #EEF2F6 + Dark Carbon #0F172A + Racing Orange #EA580C
+   - auto-tech: Connected Cockpit #F1F5F9 + Obsidian Dash #0B1120 + Telemetry Cobalt #0284C7
+   - outdoor-field: Sandstone Trail #EFECE6 + Pine Forest #1B4332 + Campfire #C2410C
+   ========================================================================== */
+html:has([data-category-skin="hobby-tech"]),
+body:has([data-category-skin="hobby-tech"]),
+[data-category-skin="hobby-tech"] {
+  --bg-canvas: #EEF2F6;
+  --bg-surface: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-hero-sub: #334155;
+  --color-muted: #475569;
+  --color-cta: #EA580C;
+  --color-cta-hover: #C2410C;
+  --color-amber: #C2410C;
+  --color-eyebrow: #334155;
+  --color-border: rgba(15, 23, 42, 0.13);
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --font-heading: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body:has([data-category-skin="hobby-tech"]) header[data-nav-mode="distraction-free-cro"] {
+  background-color: #EEF2F6;
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+[data-category-skin="hobby-tech"] .font-heading,
+[data-category-skin="hobby-tech"] h1.font-heading,
+[data-category-skin="hobby-tech"] h2.font-heading,
+[data-category-skin="hobby-tech"] h3.font-heading,
+[data-category-skin="hobby-tech"] .product-card-title {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+
+[data-category-skin="hobby-tech"] .product-card-ribbon {
+  background-color: #0F172A;
+  color: #F8FAFC;
+}
+
+[data-category-skin="hobby-tech"] .product-card-ribbon .product-rank-badge {
+  background-color: #EA580C;
+  color: #FFFFFF;
+}
+
+[data-category-skin="hobby-tech"] .product-card-ribbon .eyebrow {
+  color: #E2E8F0;
+}
+
+[data-category-skin="hobby-tech"] .product-card-ribbon .product-score-pill {
+  color: #FDBA74;
+}
+
+[data-category-skin="hobby-tech"] .short-version-box > div:first-child {
+  background-color: #0F172A;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-category-skin="hobby-tech"] .short-version-box > div:first-child h2 {
+  color: #FFFFFF;
+}
+
+[data-category-skin="hobby-tech"] .short-version-box > div:first-child a {
+  color: #CBD5E1;
+}
+
+[data-category-skin="hobby-tech"] .short-version-box > div:first-child a:hover {
+  color: #FFFFFF;
+}
+
+/* Auto-Tech ("Connected Cockpit") Skin (Slate Cockpit #F1F5F9 + Obsidian #0B1120 + Cobalt #0284C7) */
+html:has([data-category-skin="auto-tech"]),
+body:has([data-category-skin="auto-tech"]),
+[data-category-skin="auto-tech"] {
+  --bg-canvas: #F1F5F9;
+  --bg-surface: #FFFFFF;
+  --color-ink: #0B1120;
+  --color-hero-sub: #334155;
+  --color-muted: #475569;
+  --color-cta: #0284C7;
+  --color-cta-hover: #0369A1;
+  --color-amber: #0369A1;
+  --color-eyebrow: #334155;
+  --color-border: rgba(11, 17, 32, 0.13);
+  --shadow-card: 0 4px 16px rgba(11, 17, 32, 0.06);
+  --font-heading: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body:has([data-category-skin="auto-tech"]) header[data-nav-mode="distraction-free-cro"] {
+  background-color: #F1F5F9;
+  border-bottom-color: rgba(11, 17, 32, 0.12);
+}
+
+[data-category-skin="auto-tech"] .font-heading,
+[data-category-skin="auto-tech"] h1.font-heading,
+[data-category-skin="auto-tech"] h2.font-heading,
+[data-category-skin="auto-tech"] h3.font-heading,
+[data-category-skin="auto-tech"] .product-card-title {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+
+[data-category-skin="auto-tech"] .product-card-ribbon {
+  background-color: #0B1120;
+  color: #F8FAFC;
+}
+
+[data-category-skin="auto-tech"] .product-card-ribbon .product-rank-badge {
+  background-color: #0284C7;
+  color: #FFFFFF;
+}
+
+[data-category-skin="auto-tech"] .product-card-ribbon .eyebrow {
+  color: #E2E8F0;
+}
+
+[data-category-skin="auto-tech"] .product-card-ribbon .product-score-pill {
+  color: #7DD3FC;
+}
+
+[data-category-skin="auto-tech"] .short-version-box > div:first-child {
+  background-color: #0B1120;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-category-skin="auto-tech"] .short-version-box > div:first-child h2 {
+  color: #FFFFFF;
+}
+
+[data-category-skin="auto-tech"] .short-version-box > div:first-child a {
+  color: #CBD5E1;
+}
+
+[data-category-skin="auto-tech"] .short-version-box > div:first-child a:hover {
+  color: #FFFFFF;
+}
+
+/* Outdoor & Camping Skin (Sandstone Trail + Pine Forest + Campfire Copper) */
+html:has([data-category-skin="outdoor-field"]),
+body:has([data-category-skin="outdoor-field"]),
+[data-category-skin="outdoor-field"] {
+  --bg-canvas: #EFECE6;
+  --bg-surface: #FFFFFF;
+  --color-ink: #1A241E;
+  --color-hero-sub: #34403A;
+  --color-muted: #4E5B54;
+  --color-cta: #C2410C;
+  --color-cta-hover: #9A3412;
+  --color-amber: #1B4332;
+  --color-border: rgba(26, 36, 30, 0.14);
+  --shadow-card: 0 3px 12px rgba(26, 36, 30, 0.05);
+  --font-heading: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-category-skin="outdoor-field"] .font-heading,
+[data-category-skin="outdoor-field"] .product-card-title {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+[data-category-skin="outdoor-field"] .product-card-ribbon {
+  background-color: #1B4332;
+  color: #F8FAFC;
+}
+
+[data-category-skin="outdoor-field"] .product-card-ribbon .product-rank-badge {
+  background-color: #C2410C;
+  color: #FFFFFF;
+}
+
+[data-category-skin="outdoor-field"] .product-card-ribbon .eyebrow {
+  color: #D8F3DC;
+}
+
+[data-category-skin="outdoor-field"] .product-card-ribbon .product-score-pill {
+  color: #FDE68A;
+}
+
+body:has([data-category-skin="smart-home"]),
+[data-category-skin="smart-home"] {
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --color-ink: #1C1917;
+  --color-hero-sub: #44403C;
+  --color-muted: #57534E;
+  --color-cta: #B45309;
+  --color-cta-hover: #92400E;
+  --color-amber: #B45309;
+  --color-border: rgba(28, 25, 23, 0.14);
+  --shadow-card: 0 3px 12px rgba(28, 25, 23, 0.05);
+  --font-heading: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-category-skin="smart-home"] .font-heading,
+[data-category-skin="smart-home"] .product-card-title {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+[data-category-skin="smart-home"] .product-card-ribbon {
+  background-color: #1C1917;
+  color: #FAFAF9;
+}
+
+[data-category-skin="smart-home"] .product-card-ribbon .product-rank-badge {
+  background-color: #B45309;
+  color: #FFFFFF;
+}
+
+[data-category-skin="smart-home"] .product-card-ribbon .eyebrow {
+  color: #FDE68A;
+}
+
+[data-category-skin="smart-home"] .product-card-ribbon .product-score-pill {
+  color: #FCD34D;
+}
+
+/* Collapsible Engineering Notes Drawer (zero text-wall for scanners, 100% SSR SEO intact) */
+.tech-notes-drawer > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+}
+
+.tech-notes-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tech-notes-drawer > summary .drawer-chevron {
+  transition: transform 180ms ease;
+}
+
+.tech-notes-drawer[open] > summary .drawer-chevron {
+  transform: rotate(90deg);
+}
+
+/* CinemaMotionReel Ken-Burns Subtle Drift + Segmented 10-Tick Score Bar Overlay */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.065) translate3d(0, -1.5%, 0);
+  }
+}
+
+.cinema-ken-burns {
+  animation: kenBurnsSlow 3.4s ease-out forwards;
+  will-change: transform;
+}
+
+.cinema-ken-burns-paused {
+  animation-play-state: paused;
+}
+
+.meter-bar-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(10% - 1px),
+    rgba(255, 255, 255, 0.7) calc(10% - 1px),
+    rgba(255, 255, 255, 0.7) 10%
+  );
+}
