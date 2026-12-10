@@ -101,9 +101,11 @@ This Next.js 15 App Router engine uses:
 3. In Cloudflare -> **DNS -> Records -> Add record**:
    - Type: `TXT` | Name: `@` | Content: paste the `google-site-verification=...` string | TTL: Auto -> **Save**.
 4. Return to Google Search Console and click **Verify** (usually succeeds within 10–60 seconds).
-5. In GSC left menu -> **Sitemaps** -> enter `sitemap.xml` -> click **Submit**.
+5. In GSC left menu -> **Sitemaps**, submit **BOTH** endpoints below (Google officially supports both XML Sitemaps and RSS 2.0 feeds in the Sitemaps panel):
+   - `sitemap.xml` -> for **Google Search & Google Images** (`<image:loc>`)
+   - `feed.xml` -> for **Google Discover** & rapid new-article crawling
 
-### B. IndexNow (Bing, Yandex, ChatGPT Search & Perplexity Discovery)
+### B. IndexNow (Bing, Yahoo, DuckDuckGo, ChatGPT Search & Perplexity Discovery)
 1. Ensure you already ran `npm run init:indexnow` before deploying (so `https://yourdomain.com/<your-32-hex-key>.txt` returns `200 OK`).
 2. Ping IndexNow with all URLs from your live sitemap:
    ```bash
@@ -114,6 +116,16 @@ This Next.js 15 App Router engine uses:
    $env:SITE_ORIGIN="https://yourdomain.com"; npm run ping:indexnow
    ```
 3. Confirm both `api.indexnow.org` and `www.bing.com/indexnow` return `HTTP 200` (or `202`).
+
+### C. Master 6-Antenna Post-Launch Verification Checklist (Never Skip on Any New Site)
+Before declaring a new site live, verify all 6 built-in discovery antennas return `200 OK`:
+1. **`/sitemap.xml`** (with `<image:loc>` WebP artwork) -> Google Search & Google Images.
+2. **`/feed.xml`** (RSS 2.0 with `1200px` `<media:content>` + `<head>` `application/rss+xml` link) -> Google Discover & news aggregators (submit in GSC `Sitemaps` alongside `sitemap.xml`).
+3. **`IndexNow`** (`/<32-hex-key>.txt` + `npm run ping:indexnow`) -> instant push to Bing, Yahoo & DuckDuckGo (powers ChatGPT Search).
+4. **`/llms.txt` + `/llms-full.txt`** -> structured catalog & deterministic calculator baseline formulas for ChatGPT, Perplexity, Claude & Gemini.
+5. **`/agents.md` + `Accept: text/markdown`** -> clean zero-chrome Markdown content negotiation for autonomous AI agents.
+6. **Zero-Error `JSON-LD` Schema + Wirecutter Price-Variability Footnote** -> `1..10` review ratings, deduplicated `@id` author/reviewer entities, zero `@type: "Offer"` / `InStock` (prevents GSC Merchant price-mismatch warnings), and visible checkout promo variability notice.
+*(Optional Off-Site Authority Boost: publish an open-source MIT benchmark/calculator repository on GitHub citing your `/tools/*` and `/blog/*` pages with zero affiliate `?ref=` links so `DR 96` developer & AI crawlers anchor your domain as the primary formula source.)*
 
 ---
 

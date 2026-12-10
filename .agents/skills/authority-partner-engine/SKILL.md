@@ -98,4 +98,10 @@ Follow [`../../../docs/DEPLOY_VERCEL_CLOUDFLARE.md`](../../../docs/DEPLOY_VERCEL
 1. Bump `updatedAt` on modified routes before deploying.
 2. Deploy via `npx vercel --prod` or push to your own private GitHub repository connected to Vercel.
 3. Connect custom domain via Cloudflare DNS (`A` + `CNAME`, Grey Cloud during SSL issuance -> `Full (strict)` if proxying).
-4. Submit `/sitemap.xml` in Google Search Console and run `SITE_ORIGIN=https://<your-domain> npm run ping:indexnow`.
+4. Verify all **6 Built-In Discovery Antennas** on the live domain:
+   - `/sitemap.xml` (`<image:loc>`) -> Google Search & Google Images
+   - `/feed.xml` (RSS 2.0 + `1200px` `<media:content>`) -> Google Discover & RSS readers (**submit BOTH `sitemap.xml` and `feed.xml` in Google Search Console `Sitemaps`**)
+   - `IndexNow` (`SITE_ORIGIN=https://<your-domain> npm run ping:indexnow`) -> Bing, Yahoo, DuckDuckGo & ChatGPT Search
+   - `/llms.txt` + `/llms-full.txt` -> LLM directory & calculator baseline formulas
+   - `/agents.md` + `Accept: text/markdown` -> clean Markdown content negotiation for AI agents
+   - Zero-error `JSON-LD` (zero `Offer`/`InStock`) + Wirecutter price-variability footnote (`data-testid="price-variability-note"`).
