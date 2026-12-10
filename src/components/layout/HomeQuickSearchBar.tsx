@@ -41,7 +41,6 @@ export function HomeQuickSearchBar({ totalProducts, totalGuides }: HomeQuickSear
         onClick={() => triggerSearch('')}
         onMouseEnter={prefetchSearchIndex}
         onFocus={prefetchSearchIndex}
-        aria-label="Open quick product and specification search"
         className="flex w-full items-center justify-between gap-3 rounded-[4px] border border-[var(--color-border)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-left transition-colors hover:border-[var(--color-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ink)]"
       >
         <span className="flex min-w-0 items-center gap-2.5">

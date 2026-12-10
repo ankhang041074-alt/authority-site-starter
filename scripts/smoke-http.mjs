@@ -32,6 +32,7 @@ const CORE_ROUTES = [
   '/terms',
   '/affiliate-disclosure',
   '/sitemap.xml',
+  '/feed.xml',
   '/robots.txt',
   '/llms.txt',
   '/llms-full.txt',
@@ -136,11 +137,20 @@ async function run() {
       }
     }
 
-    // 4. Verify Link: </llms.txt>; rel="llms-txt" on HTML homepage
+    // 4. Verify Link: </llms.txt>; rel="llms-txt" + RSS autodiscovery on HTML homepage & valid /feed.xml
     const homeRes = await fetch(`${BASE}/`, { headers: { Accept: 'text/html' } });
     const linkHeader = homeRes.headers.get('link') || '';
+    const homeHtml = await homeRes.text();
     if (!linkHeader.includes('</llms.txt>; rel="llms-txt"')) {
       throw new Error(`Missing Link: </llms.txt>; rel="llms-txt" header on / (got: ${linkHeader})`);
+    }
+    if (!homeHtml.includes('type="application/rss+xml"')) {
+      throw new Error('Missing <link rel="alternate" type="application/rss+xml"> in homepage <head>');
+    }
+    const rssRes = await fetch(`${BASE}/feed.xml`);
+    const rssXml = await rssRes.text();
+    if (rssRes.status !== 200 || !rssXml.includes('<rss version="2.0"')) {
+      throw new Error(`Invalid /feed.xml response: status=${rssRes.status}`);
     }
 
     // 5. Verify 404 Markdown negotiation returns 404 text/markdown

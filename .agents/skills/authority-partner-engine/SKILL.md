@@ -67,7 +67,7 @@ Route every cluster to its matching `CategorySkin` (`src/types/editorial.ts` + `
 - `smart-home` (IoT, Filtration, Lighting, Fixtures): `<CompatibilityGateBox />` + `HardwareSpecMatrix`
 - `outdoor-field` (Power Stations, 12V Fridges, Carry, Camping): `<CompatibilityGateBox />` + `ProductMediaGallery`
 
-Always keep `<BeforeYouCheckoutCard />` (`>= 4` real policy facts) and `<OwnerFeedbackCard />` populated on every active partner guide and single-SKU review.
+Always keep `<BeforeYouCheckoutCard />` (`>= 4` real policy facts) and `<OwnerFeedbackCard />` populated on every active partner guide and single-SKU review. Always wire explicit `pick.ctaUrl` on `shortVersionPicks` so high-contrast money CTAs (`--color-cta`, WCAG-AA `> 5.1:1`, separated from `.btn-editorial-secondary` internal jumps) render above the fold alongside `8.x/10` score pills and the dynamic **Wirecutter Price-Variability Footnote** (`data-testid="price-variability-note"`). Never introduce server-side personalization cookies (preserves Edge ISR caching, `100/100` Accessibility, `93+` Mobile Performance, and zero GDPR cookie banners).
 
 ---
 

@@ -160,7 +160,14 @@ export function CredentialedByline({
         )}
         {reviewer && reviewer.slug !== author?.slug ? (
           <>
-            <span className="text-[var(--color-muted)]"> · Reviewed by </span>
+            <span className="text-[var(--color-muted)]">{' · '}</span>
+            <span
+              aria-hidden="true"
+              className="mr-1 inline-flex h-3.5 w-3.5 translate-y-[-0.5px] items-center justify-center rounded-full bg-[var(--color-pro)]/15 text-[9.5px] font-bold leading-none text-[var(--color-pro)]"
+            >
+              ✓
+            </span>
+            <span className="text-[var(--color-muted)]">Reviewed by </span>
             <Link
               href={`/author/${reviewer.slug}`}
               className="font-medium text-[var(--color-ink)] underline decoration-[var(--color-border)] underline-offset-4 transition-colors hover:text-[var(--color-amber)]"
@@ -473,6 +480,9 @@ export function ClusterNavCards({
   }>;
 }) {
   if (cards.length === 0) return null;
+  const primaryCards = cards.slice(0, 6);
+  const overflowCards = cards.slice(6);
+
   return (
     <section aria-label="Topical Cluster Navigation" className="my-12">
       <div className="editorial-section-rule mb-4 border-t border-[var(--color-border)] pt-3">
@@ -480,10 +490,10 @@ export function ClusterNavCards({
       </div>
       <div
         className={`grid gap-5 sm:grid-cols-2 ${
-          cards.length >= 3 ? 'md:grid-cols-3' : ''
+          primaryCards.length >= 3 ? 'md:grid-cols-3' : ''
         }`}
       >
-        {cards.map((card) => (
+        {primaryCards.map((card) => (
           <Link
             key={card.href}
             href={card.href}
@@ -493,14 +503,14 @@ export function ClusterNavCards({
               <p className="eyebrow mb-2 truncate !text-[10px]">{card.badge}</p>
               <div
                 className={
-                  cards.length >= 3
+                  primaryCards.length >= 3
                     ? 'sm:min-h-[44px]'
                     : 'sm:min-h-[49px]'
                 }
               >
                 <h3
                   className={`font-heading text-pretty font-medium !leading-[1.22] text-[var(--color-ink)] group-hover:text-[var(--color-amber)] sm:line-clamp-2 ${
-                    cards.length >= 3 ? 'text-[18px]' : 'text-[20px]'
+                    primaryCards.length >= 3 ? 'text-[18px]' : 'text-[20px]'
                   }`}
                 >
                   {card.title}
@@ -516,6 +526,41 @@ export function ClusterNavCards({
           </Link>
         ))}
       </div>
+
+      {overflowCards.length > 0 ? (
+        <div
+          data-testid="cluster-series-directory"
+          className="editorial-card mt-5 bg-[var(--bg-surface)] px-4 py-4 sm:px-5"
+        >
+          <p className="font-mono-meta mb-2.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+            {`More in This Series (${overflowCards.length} Related Reports)`}
+          </p>
+          <div className="grid gap-x-6 border-t border-[var(--color-border)] sm:grid-cols-2">
+            {overflowCards.map((card) => (
+              <Link
+                key={card.href}
+                href={card.href}
+                className="group flex items-center justify-between gap-3 border-b border-[var(--color-border)]/70 py-2.5 last:border-b-0"
+              >
+                <div className="min-w-0 flex-1">
+                  <span className="font-mono-meta block truncate text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[var(--color-amber)]">
+                    {card.badge}
+                  </span>
+                  <span className="font-heading mt-0.5 block line-clamp-1 text-[16px] font-medium text-[var(--color-ink)] group-hover:text-[var(--color-amber)]">
+                    {card.title}
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="font-mono-meta shrink-0 text-[12px] font-bold text-[var(--color-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--color-amber)]"
+                >
+                  →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

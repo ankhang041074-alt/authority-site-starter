@@ -33,6 +33,7 @@ export default function robots(): MetadataRoute.Robots {
     withBasePath('/llms.txt'),
     withBasePath('/llms-full.txt'),
     withBasePath('/agents.md'),
+    withBasePath('/feed.xml'),
   ]);
 
   const sharedDisallow = uniquePaths([

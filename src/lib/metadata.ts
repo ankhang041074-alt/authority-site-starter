@@ -95,6 +95,14 @@ export function buildPageMetadata({
     description,
     alternates: {
       canonical: pageCanonical,
+      types: {
+        'application/rss+xml': [
+          {
+            url: canonicalUrl('/feed.xml'),
+            title: `${siteConfig.name} RSS Feed`,
+          },
+        ],
+      },
       languages:
         locale === 'en-GB'
           ? {

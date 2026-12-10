@@ -1,23 +1,23 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-const SKIP = /^\/(?:api|_next|_vercel)(?:\/|$)|\.(?:xml|txt|md|png|jpe?g|webp|svg|ico|css|js|mjs|json|map|woff2?)$/i;
-
+const S = /^\/(?:api|_next|_vercel)(?:\/|$)|\.(?:xml|txt|md|png|jpe?g|webp|svg|ico|css|js|mjs|json|map|woff2?)$/i;
 const q = (a: string, m: string) =>
-  a.split(',').reduce((mx, s) => {
+  a.split(',').reduce((n, s) => {
     const [t, ...p] = s.split(';');
-    if (t.trim() !== m) return mx;
-    const qp = p.find((x) => /^q\s*=/.test(x.trim()));
-    const v = qp ? parseFloat(qp.split('=')[1]) : 1;
-    return v > mx ? v : mx;
+    if (t.trim() !== m) return n;
+    const x = p.find((k) => /^q\s*=/.test(k.trim()));
+    return Math.max(n, x ? parseFloat(x.split('=')[1]) : 1);
   }, 0);
 
-export function middleware(req: NextRequest) {
-  const p = req.nextUrl.pathname;
-  const a = (req.headers.get('accept') || '').toLowerCase();
-  if ((req.method !== 'GET' && req.method !== 'HEAD') || SKIP.test(p) || !a.includes('text/markdown') || q(a, 'text/markdown') <= q(a, 'text/html')) return NextResponse.next();
-  const u = new URL('/api/markdown', req.url);
-  u.searchParams.set('path', p);
-  return NextResponse.rewrite(u);
+export function middleware(r: NextRequest) {
+  const p = r.nextUrl.pathname;
+  const a = (r.headers.get('accept') || '').toLowerCase();
+  if ((r.method !== 'GET' && r.method !== 'HEAD') || S.test(p) || !a.includes('text/markdown') || q(a, 'text/markdown') <= q(a, 'text/html')) {
+    const o = NextResponse.next();
+    o.headers.append('Vary', 'Accept');
+    return o;
+  }
+  return NextResponse.rewrite(new URL(`/api/markdown?path=${encodeURIComponent(p)}`, r.url));
 }
 
 export const config = { matcher: ['/((?!api|_next|_vercel|images).*)'] };

@@ -70,14 +70,14 @@ function getRibbonTheme(skin: CategorySkin) {
     return {
       bar: 'bg-[#0B1120] text-white',
       tag: 'text-[#7DD3FC]',
-      score: 'bg-[#0284C7] text-white',
+      score: 'bg-[#0369A1] text-white',
     };
   }
   if (skin === 'hobby-tech') {
     return {
       bar: 'bg-[#0F172A] text-white',
       tag: 'text-[#FDBA74]',
-      score: 'bg-[#EA580C] text-white',
+      score: 'bg-[#C2410C] text-white',
     };
   }
   if (skin === 'outdoor-field') {

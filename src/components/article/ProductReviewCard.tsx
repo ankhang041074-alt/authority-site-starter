@@ -108,17 +108,23 @@ export function ProductReviewCard({
   );
 
   const prosConsBlock = (
-    <div className="mt-5 grid gap-5 border-t border-[var(--color-border)] pt-4 sm:grid-cols-2">
-      <div>
-        <p className="font-mono-meta mb-2 text-[10.5px] font-bold uppercase tracking-[0.1em] text-[var(--color-pro)]">
-          {isVisualGearMode ? 'Why Buy It' : 'Strengths'}
+    <div className="mt-5 grid gap-3.5 border-t border-[var(--color-border)] pt-4 sm:grid-cols-2 sm:gap-4">
+      <div className="rounded-[5px] border border-[var(--color-pro)]/20 bg-[var(--color-pro)]/[0.035] p-3.5 sm:p-4">
+        <p className="font-mono-meta mb-2.5 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-[var(--color-pro)]">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--color-pro)] text-[10px] font-bold leading-none text-white"
+          >
+            +
+          </span>
+          <span>{isVisualGearMode ? 'Why Buy It' : 'Strengths'}</span>
         </p>
-        <ul className="space-y-1.5 text-[14px] leading-snug text-[var(--color-ink)]">
+        <ul className="space-y-2 text-[14px] leading-snug text-[var(--color-ink)]">
           {product.pros.map((pro, idx) => (
             <li key={idx} className="flex items-start gap-2">
               <span
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 font-bold text-[var(--color-pro)]"
+                className="mt-[2px] inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--color-pro)]/15 text-[10px] font-bold leading-none text-[var(--color-pro)]"
               >
                 ✓
               </span>
@@ -128,16 +134,22 @@ export function ProductReviewCard({
         </ul>
       </div>
 
-      <div>
-        <p className="font-mono-meta mb-2 text-[10.5px] font-bold uppercase tracking-[0.1em] text-[var(--color-con)]">
-          {isVisualGearMode ? 'Watch Out For' : 'Flaws & Trade-Offs'}
+      <div className="rounded-[5px] border border-[var(--color-con)]/20 bg-[var(--color-con)]/[0.03] p-3.5 sm:p-4">
+        <p className="font-mono-meta mb-2.5 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-[var(--color-con)]">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--color-con)] text-[11px] font-bold leading-none text-white"
+          >
+            –
+          </span>
+          <span>{isVisualGearMode ? 'Watch Out For' : 'Flaws & Trade-Offs'}</span>
         </p>
-        <ul className="space-y-1.5 text-[14px] leading-snug text-[var(--color-ink)]">
+        <ul className="space-y-2 text-[14px] leading-snug text-[var(--color-ink)]">
           {product.cons.map((con, idx) => (
             <li key={idx} className="flex items-start gap-2">
               <span
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 font-bold text-[var(--color-con)]"
+                className="mt-[2px] inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--color-con)]/15 text-[11px] font-bold leading-none text-[var(--color-con)]"
               >
                 –
               </span>
@@ -263,7 +275,7 @@ export function ProductReviewCard({
                 ) : null}
                 {checkedMonthYear ? (
                   <span className="font-mono-meta text-[10px] uppercase tracking-[0.06em] text-[var(--color-muted)]">
-                    {`Prices checked ${checkedMonthYear}`}
+                    {`Prices checked ${checkedMonthYear} · promos may vary at checkout`}
                   </span>
                 ) : null}
               </div>
@@ -427,18 +439,26 @@ export function ProductReviewCard({
                           {metric.score.toFixed(1)}
                         </strong>
                       </div>
-                      {isVisualGearMode ? (
-                        <div className="relative h-2 w-full overflow-hidden rounded-[2px] bg-slate-200">
-                          <div
-                            className="h-full bg-[var(--color-cta)]"
-                            style={{ width: `${pctWidth}%` }}
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="meter-bar-ticks pointer-events-none absolute inset-0"
-                          />
-                        </div>
-                      ) : null}
+                      <div
+                        className={`relative w-full overflow-hidden rounded-[2px] ${
+                          isVisualGearMode
+                            ? 'h-2 bg-slate-200'
+                            : 'h-1.5 bg-[var(--color-ink)]/[0.08]'
+                        }`}
+                      >
+                        <div
+                          className={`h-full ${
+                            isVisualGearMode
+                              ? 'bg-[var(--color-cta)]'
+                              : 'bg-[var(--color-amber)]'
+                          }`}
+                          style={{ width: `${pctWidth}%` }}
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="meter-bar-ticks pointer-events-none absolute inset-0"
+                        />
+                      </div>
                     </div>
                   );
                 })}

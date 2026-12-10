@@ -717,7 +717,7 @@ export default async function HomePage() {
                           <strong className="font-bold text-[var(--color-ink)]">
                             {deal.singlePriceFormatted}
                           </strong>{' '}
-                          <span className="line-through opacity-65">
+                          <span className="line-through text-[var(--color-muted)]">
                             {deal.singleCompareAtFormatted}
                           </span>
                           {isMultiPackBetter

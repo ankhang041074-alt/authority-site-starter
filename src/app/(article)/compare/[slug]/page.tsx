@@ -13,6 +13,8 @@ import {
   AFFILIATE_REFERRER_POLICY,
   AFFILIATE_REL,
 } from '@/data/affiliate-links.helper';
+import { IMAGE_DIMENSIONS } from '@/data/image-dimensions';
+import { withBasePath } from '@/data/site.config';
 import { buildClusterNavCardList } from '@/lib/cluster-cards';
 import { buildPageMetadata, isUkRegionalSlug } from '@/lib/metadata';
 import { buildCompareJsonLd, safeJsonLdStringify } from '@/lib/schema';
@@ -30,6 +32,7 @@ import {
   FaqAccordionSection,
   formatMonthYear,
   KeepReadingGrid,
+  MedicalDisclaimerBox,
 } from '@/components/article/ArticleSharedBlocks';
 import { ArticleMobileJumpBar } from '@/components/article/ArticleStickyToc';
 import { CouponCopyBadge } from '@/components/article/CouponCopyBadge';
@@ -422,16 +425,52 @@ export default async function CompareDetailPage({ params }: ComparePageProps) {
             <table className="editorial-sticky-table w-full min-w-[540px] text-left text-[13.5px] md:min-w-0 lg:text-[14px]">
               <thead>
                 <tr className="editorial-thead-row font-mono-meta bg-[var(--bg-canvas)] text-[10.5px] uppercase tracking-[0.09em] text-[var(--color-muted)] lg:text-[11px]">
-                  <th className="sticky-col-head min-w-[140px] border-r border-[var(--color-border)] bg-[var(--bg-canvas)] p-3.5 md:min-w-[165px]">
+                  <th className="sticky-col-head min-w-[140px] border-r border-[var(--color-border)] bg-[var(--bg-canvas)] p-3.5 align-bottom md:min-w-[165px]">
                     Criterion
                   </th>
-                  <th className="p-3.5">
-                    {h2hHeaderA}
-                  </th>
-                  <th className="border-l border-[var(--color-border)] p-3.5">
-                    {h2hHeaderB}
-                  </th>
-                  <th className="border-l border-[var(--color-border)] p-3.5 text-center lg:w-[1%] lg:whitespace-nowrap">
+                  {[
+                    { label: h2hHeaderA, contender: compare.contenderA, bordered: false },
+                    { label: h2hHeaderB, contender: compare.contenderB, bordered: true },
+                  ].map((col) => {
+                    const imgDims = col.contender.imageUrl
+                      ? (IMAGE_DIMENSIONS[col.contender.imageUrl] ?? { width: 1200, height: 900 })
+                      : null;
+                    const shortScore = col.contender.labScore.split(' ')[0];
+                    return (
+                      <th
+                        key={col.label}
+                        className={`p-3 align-bottom ${col.bordered ? 'border-l border-[var(--color-border)]' : ''}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          {col.contender.imageUrl && imgDims ? (
+                            <span className="hidden h-8 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[var(--color-border)] bg-white p-0.5 lg:inline-flex">
+                              <img
+                                src={withBasePath(col.contender.imageUrl)}
+                                alt=""
+                                aria-hidden="true"
+                                width={imgDims.width}
+                                height={imgDims.height}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-full w-full object-contain"
+                              />
+                            </span>
+                          ) : null}
+                          <div className="min-w-0">
+                            <span className="block leading-tight font-bold text-[var(--color-ink)]">
+                              {col.label}
+                            </span>
+                            {shortScore ? (
+                              <span className="mt-1 inline-block rounded-[2px] bg-[var(--color-amber)]/10 px-1.5 py-0.5 text-[9.5px] font-bold tracking-[0.04em] text-[var(--color-amber)]">
+                                {` ${shortScore}`}
+                              </span>
+                            ) : null}
+                          </div>
+                        </div>
+                      </th>
+                    );
+                  })}
+                  <th className="border-l border-[var(--color-border)] p-3.5 text-center align-bottom lg:w-[1%] lg:whitespace-nowrap">
                     Edge
                   </th>
                 </tr>
@@ -471,6 +510,40 @@ export default async function CompareDetailPage({ params }: ComparePageProps) {
                 ))}
               </tbody>
             </table>
+            <div className="grid grid-cols-1 gap-2 border-t border-[var(--color-border)] bg-[var(--bg-canvas)] p-3.5 sm:grid-cols-2 sm:gap-3">
+              {[compare.contenderA, compare.contenderB].map((item, idx) => {
+                const duplicateBtnLabel =
+                  isSameBrand &&
+                  compare.contenderA.ctaLabel.trim() === compare.contenderB.ctaLabel.trim();
+                const btnLabel = duplicateBtnLabel
+                  ? `Check Price: ${idx === 0 ? h2hHeaderA : h2hHeaderB}`
+                  : item.ctaLabel;
+                return (
+                  <a
+                    key={`${item.name}-matrix-cta-${idx}`}
+                    href={item.ctaUrl}
+                    target="_blank"
+                    rel={AFFILIATE_REL}
+                    referrerPolicy={AFFILIATE_REFERRER_POLICY}
+                    data-ref-param={item.refParam}
+                    data-ref-id={item.affiliateId}
+                    className={
+                      idx === 0
+                        ? 'btn-editorial-amber btn-buy-cta w-full !px-3.5 !py-2 !text-[12px]'
+                        : 'btn-editorial-secondary w-full !px-3.5 !py-2 !text-[12px]'
+                    }
+                  >
+                    {btnLabel}
+                  </a>
+                );
+              })}
+            </div>
+            <p
+              data-testid="price-variability-note"
+              className="border-t border-[var(--color-border)] bg-[var(--bg-canvas)] px-3.5 py-2 text-[11px] leading-snug text-[var(--color-muted)]"
+            >
+              {`Prices and per-unit math verified ${checkedMonthYear}; brand promotions and multi-pack tiers may vary at checkout.`}
+            </p>
           </div>
         </section>
 
@@ -552,29 +625,55 @@ export default async function CompareDetailPage({ params }: ComparePageProps) {
                   {entry.label}
                 </h3>
 
-                <p className="font-mono-meta mt-4 mb-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-pro)]">
-                  Strengths
-                </p>
-                <ul className="space-y-2 text-[14px] leading-snug">
-                  {entry.data.pros.map((pro, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="font-bold text-[var(--color-pro)]">✓</span>
-                      <span>{pro}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-4 rounded-[5px] border border-[var(--color-pro)]/20 bg-[var(--color-pro)]/[0.035] p-3.5">
+                  <p className="font-mono-meta mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-pro)]">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--color-pro)] text-[10px] font-bold leading-none text-white"
+                    >
+                      +
+                    </span>
+                    <span>Strengths</span>
+                  </p>
+                  <ul className="space-y-2 text-[14px] leading-snug">
+                    {entry.data.pros.map((pro, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-[2px] inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--color-pro)]/15 text-[10px] font-bold leading-none text-[var(--color-pro)]"
+                        >
+                          ✓
+                        </span>
+                        <span>{pro}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                <p className="font-mono-meta mt-5 mb-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-con)]">
-                  Limitations
-                </p>
-                <ul className="space-y-2 text-[14px] leading-snug">
-                  {entry.data.cons.map((con, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="font-bold text-[var(--color-con)]">–</span>
-                      <span>{con}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-3.5 rounded-[5px] border border-[var(--color-con)]/20 bg-[var(--color-con)]/[0.03] p-3.5">
+                  <p className="font-mono-meta mb-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-con)]">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--color-con)] text-[11px] font-bold leading-none text-white"
+                    >
+                      –
+                    </span>
+                    <span>Limitations</span>
+                  </p>
+                  <ul className="space-y-2 text-[14px] leading-snug">
+                    {entry.data.cons.map((con, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-[2px] inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--color-con)]/15 text-[11px] font-bold leading-none text-[var(--color-con)]"
+                        >
+                          –
+                        </span>
+                        <span>{con}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>
@@ -643,6 +742,11 @@ export default async function CompareDetailPage({ params }: ComparePageProps) {
             <p key={idx}>{p}</p>
           ))}
         </section>
+
+        <MedicalDisclaimerBox
+          text={parentGuide?.medicalDisclaimer ?? siteConfig.medicalDisclaimerDefault}
+          vertical={compare.vertical}
+        />
 
         {/* SINGLE NON-DUPLICATED CLUSTER NAVIGATION (Parent Buying Guide + Engineering / Clinical Explainer) */}
         <ClusterNavCards

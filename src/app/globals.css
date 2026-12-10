@@ -22,8 +22,8 @@
   --color-eyebrow: #334155;
   --color-eyebrow-on-dark: #93C5FD;
   --color-on-dark-muted: #CBD5E1;
-  --color-cta: #14171A;
-  --color-cta-hover: #2A3037;
+  --color-cta: #0F6E56;
+  --color-cta-hover: #0B5340;
   --color-border: rgba(20, 23, 26, 0.12);
   --color-pro: #0F6E56;
   --color-con: #B93829;
@@ -199,6 +199,7 @@ table {
   line-height: 1.68;
   letter-spacing: -0.006em;
   color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 767px) {
@@ -658,15 +659,26 @@ header[data-nav-mode="magazine-masthead"] {
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
-.btn-editorial-primary,
+.btn-editorial-primary {
+  background-color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  color: #FFFFFF;
+}
+
+.btn-editorial-primary:hover {
+  background-color: #2A3037;
+  border-color: #2A3037;
+  color: #FFFFFF;
+}
+
 .btn-editorial-amber,
 .btn-buy-cta {
   background-color: var(--color-cta);
   border: 1px solid var(--color-cta);
   color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
-.btn-editorial-primary:hover,
 .btn-editorial-amber:hover,
 .btn-buy-cta:hover {
   background-color: var(--color-cta-hover);
@@ -1132,8 +1144,8 @@ body:has([data-category-skin="hobby-tech"]),
   --color-ink: #0F172A;
   --color-hero-sub: #334155;
   --color-muted: #475569;
-  --color-cta: #EA580C;
-  --color-cta-hover: #C2410C;
+  --color-cta: #C2410C;
+  --color-cta-hover: #9A3412;
   --color-amber: #C2410C;
   --color-eyebrow: #334155;
   --color-border: rgba(15, 23, 42, 0.13);
@@ -1200,8 +1212,8 @@ body:has([data-category-skin="auto-tech"]),
   --color-ink: #0B1120;
   --color-hero-sub: #334155;
   --color-muted: #475569;
-  --color-cta: #0284C7;
-  --color-cta-hover: #0369A1;
+  --color-cta: #0369A1;
+  --color-cta-hover: #075985;
   --color-amber: #0369A1;
   --color-eyebrow: #334155;
   --color-border: rgba(11, 17, 32, 0.13);
@@ -1240,6 +1252,10 @@ body:has([data-category-skin="auto-tech"]) header[data-nav-mode="distraction-fre
 
 [data-category-skin="auto-tech"] .product-card-ribbon .product-score-pill {
   color: #7DD3FC;
+}
+
+[data-category-skin="auto-tech"] .cinema-reel-active-bar {
+  background-color: #0284C7;
 }
 
 [data-category-skin="auto-tech"] .short-version-box > div:first-child {

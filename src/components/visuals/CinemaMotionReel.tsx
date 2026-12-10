@@ -89,7 +89,7 @@ export function CinemaMotionReel({
                 <span
                   className={`block h-full rounded-full transition-all duration-500 ${
                     isActive
-                      ? 'w-full bg-[var(--color-cta)]'
+                      ? 'cinema-reel-active-bar w-full bg-[var(--color-cta)]'
                       : isPast
                         ? 'w-full bg-white/85'
                         : 'w-0 bg-transparent'

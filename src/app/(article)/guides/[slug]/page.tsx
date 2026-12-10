@@ -333,9 +333,16 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                           </a>
 
                           <div className="short-version-pick-body min-h-[77px] min-w-0 md:min-h-0">
-                            <p className="font-mono-meta text-[9.5px] font-bold uppercase tracking-[0.08em] text-[var(--color-amber)] md:mt-3">
-                              {pick.badge}
-                            </p>
+                            <div className="flex items-center justify-between gap-2 md:mt-3">
+                              <p className="font-mono-meta min-w-0 truncate text-[9.5px] font-bold uppercase tracking-[0.08em] text-[var(--color-amber)]">
+                                {pick.badge}
+                              </p>
+                              {typeof matchedProduct?.overallScore === 'number' ? (
+                                <span className="font-mono-meta shrink-0 rounded-[3px] border border-[var(--color-amber)]/25 bg-[var(--color-amber)]/[0.07] px-1.5 py-0.5 text-[9.5px] font-bold tracking-[0.04em] text-[var(--color-amber)]">
+                                  {`${matchedProduct.overallScore.toFixed(1)}/10`}
+                                </span>
+                              ) : null}
+                            </div>
                             <a
                               href={`#${resolvedAnchor}`}
                               className="short-version-pick-title font-heading mt-0.5 block text-[16.5px] font-medium leading-[1.2] text-[var(--color-ink)] transition-colors hover:text-[var(--color-amber)] md:mt-1 md:text-[18px]"
@@ -348,11 +355,23 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                           </div>
 
                           <div className="short-version-pick-footer flex flex-col items-stretch justify-between gap-1.5 border-t border-[var(--color-border)] pt-2.5 md:mt-4 md:gap-2 md:pt-3">
-                            {resolvedUnitMetric ? (
-                              <span className="font-mono-meta text-[10.5px] text-[var(--color-muted)]">
-                                {resolvedUnitMetric}
-                              </span>
-                            ) : null}
+                            <div className="flex min-h-[16px] items-center justify-between gap-2">
+                              {resolvedUnitMetric ? (
+                                <span className="font-mono-meta min-w-0 truncate text-[10.5px] font-medium text-[var(--color-ink)]">
+                                  {resolvedUnitMetric}
+                                </span>
+                              ) : (
+                                <span />
+                              )}
+                              {isExternalCta ? (
+                                <a
+                                  href={`#${resolvedAnchor}`}
+                                  className="font-mono-meta shrink-0 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-muted)] underline decoration-[var(--color-border)] underline-offset-2 transition-colors hover:text-[var(--color-amber)]"
+                                >
+                                  Audit ↓
+                                </a>
+                              ) : null}
+                            </div>
                             <a
                               href={resolvedCtaUrl}
                               target={isExternalCta ? '_blank' : undefined}
@@ -362,7 +381,11 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                               }
                               data-ref-param={isExternalCta ? primaryCta?.refParam : undefined}
                               data-ref-id={isExternalCta ? primaryCta?.affiliateId : undefined}
-                              className="btn-editorial-amber btn-buy-cta short-version-cta w-full !px-3 !py-2 !text-[12px]"
+                              className={
+                                isExternalCta
+                                  ? 'btn-editorial-amber btn-buy-cta short-version-cta w-full !px-3 !py-2 !text-[12px]'
+                                  : 'btn-editorial-secondary short-version-cta w-full !px-3 !py-2 !text-[12px]'
+                              }
                             >
                               {resolvedCtaLabel}
                             </a>
@@ -371,6 +394,12 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                       );
                     })}
                   </div>
+                  <p
+                    data-testid="price-variability-note"
+                    className="border-t border-[var(--color-border)] bg-[var(--bg-canvas)] px-4 py-2 text-[11px] leading-snug text-[var(--color-muted)]"
+                  >
+                    {`Prices and per-unit math verified ${checkedMonthYear}; brand promotions and multi-pack tiers may vary at checkout.`}
+                  </p>
                 </section>
                 {!deferDealToPriceTable ? (
                   <LiveStorefrontDealCallout deal={liveDeal} className="mb-6 sm:mb-8" />

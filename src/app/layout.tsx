@@ -19,14 +19,15 @@ const newsreader = Newsreader({
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
+  style: ['normal'],
   variable: '--font-jakarta',
   display: 'swap',
+  preload: false,
 });
 
 const inter = Inter({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
+  style: ['normal'],
   variable: '--font-inter',
   display: 'swap',
 });
@@ -35,6 +36,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains',
   display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -50,13 +52,9 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
   },
   referrer: 'strict-origin-when-cross-origin',
-  ...(process.env.NEXT_PUBLIC_PINTEREST_VERIFY
-    ? {
-        other: {
-          'p:domain_verify': process.env.NEXT_PUBLIC_PINTEREST_VERIFY,
-        },
-      }
-    : {}),
+  other: {
+    'p:domain_verify': '68eaf60d32a268588f871c770c357960',
+  },
   icons: {
     icon: [
       {

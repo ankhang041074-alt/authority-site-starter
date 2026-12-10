@@ -110,8 +110,8 @@ Fix **every** error or warning until exit code `0`, then score the build against
 2. `validate:data` -> `0` broken cluster links, `0` SEO title/description budget violations, `0` weighted-score rounding drift, `0` banned/unverified coupons, `0` DSHEA violations.
 3. `next build` -> all static/SSG routes compiled cleanly, Homepage First Load JS slim (`< 150 kB`).
 4. `vitest run` -> 100% pass (including JSON-LD, weighted scores, `4:3` image aspect/zero-pillarbox, `/llms.txt`, `/llms-full.txt`, `/api/markdown` formula parity).
-5. `smoke-http.mjs` -> 100% of sitemap + discovery routes return `200 OK`, unknown routes return `404`, and `Accept: text/markdown` returns valid `text/markdown`.
-6. FTC Compliance -> affiliate disclosure renders **above** the first `rel="sponsored noopener"` link on every commercial route.
+5. `smoke-http.mjs` -> 100% of sitemap + discovery routes (`/feed.xml` Google Discover RSS 2.0, `/llms.txt`, `/llms-full.txt`, `/agents.md`) return `200 OK`, unknown routes return `404`, and `Accept: text/markdown` returns valid `text/markdown`.
+6. FTC & Price-Variability Compliance -> affiliate disclosure renders **above** the first `rel="sponsored noopener"` link on every commercial route, and `data-testid="price-variability-note"` renders beneath `"Our Top Picks"` and 1v1 Comparison tables.
 7. Zero Demo Leaks -> `grep` confirms zero remaining `example.com`, `ApexFlow Demo`, or `Authority Desk` placeholders.
 8. Zero Intrusive Popups -> no modal overlays blocking first paint on mobile or desktop.
 9. Responsive Check -> preview `npm run dev` at `1440px`, `768px`, and `375px` (`0` horizontal overflow).
